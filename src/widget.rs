@@ -490,6 +490,10 @@ impl<A: App> Host<A> {
             self.render();
         }
         if self.w.exit {
+            // Only once: closing the window sends it more messages, and each one
+            // ends up here. Running this again would start a second close from
+            // inside the first, and Windows then never sends WM_DESTROY.
+            self.w.exit = false;
             self.app.on_exit(&mut self.w);
             after.destroy = true;
         }
@@ -722,8 +726,13 @@ extern "system" fn overlay_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) ->
 }
 
 extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
-    if msg == WM_DESTROY {
+    // End the program once the window is gone. WM_NCDESTROY is the very last
+    // message a window gets, so it's a safety net in case WM_DESTROY is missed.
+    if msg == WM_DESTROY || msg == WM_NCDESTROY {
         unsafe { PostQuitMessage(0) };
+        if msg == WM_NCDESTROY {
+            return unsafe { DefWindowProcW(hwnd, msg, wp, lp) };
+        }
         return LRESULT(0);
     }
     let Some(after) = with_host(|h| h.message(msg, wp, lp)) else {
