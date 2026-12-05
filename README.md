@@ -1,6 +1,3 @@
-**Windows warnings**: people who download the .exe files will likely see "Windows protected your PC" screen. 
-That's normal for unsigned programs from small projects; click more info, then Run anyway. **OR** run Build.cmd (see **Build it yourself below**.)
-
 # Audio Widgets (Rust)
 
 The **Volume Widget**, the **A/B Output Switcher** and the **Desktop Icons Toggle**, in Rust.
@@ -9,15 +6,26 @@ Each one is a single small `.exe`: no PowerShell, no console window, and it star
 Made for a hidden taskbar on an OLED screen: all the buttons stay invisible until you rest
 the cursor on them, and clicks pass straight through them while they're hidden.
 
-## Build
+## Download
 
-Needs Rust (`rustup`, with the Visual Studio C++ build tools).
+Get the three `.exe` files from the **[latest release](https://github.com/markimas/Audio-Widgets-Rust/releases/latest)**.
+No install needed: just run them.
 
-Double-click **`Build.cmd`**. When it finishes, `volume-widget.exe`, `ab-switcher.exe` and
-`desktop-icons.exe` are in this folder. (Or run `cargo build --release`; the files land in `target\release`.
-`Build.cmd` also sets `--remap-path-prefix` so your user folder path isn't stored inside the `.exe` files.)
+**Windows warning**: when you run a downloaded .exe you will likely see a "Windows protected your PC" screen.
+That's normal for unsigned programs from small projects; click **More info**, then **Run anyway**.
+**OR** build them yourself (see **Build it yourself** below).
 
-Ready-made `.exe` files are on the **Releases** page.
+## Build it yourself
+
+Most people can just download the .exe files (see **Download** above). To build from source instead:
+
+1. Install Rust from https://rustup.rs. A black text window opens and asks you to pick an option:
+   press **Enter** for the default install. On Windows it will also offer to install Microsoft's
+   C++ build tools; say yes.
+2. Download this repository (green **Code** button > **Download ZIP**) and unzip it.
+3. Double-click `Build.cmd`. When it finishes, the three .exe files are in the same folder.
+
+The first build downloads a few libraries and takes a minute or two.
 
 ## Can't find a button? Press Ctrl+Alt+F
 
@@ -94,16 +102,6 @@ PowerShell version's `settings.json`, so nothing has to be set up again.
   choose **Exit** first.
 - **Start with Windows** uses the same startup entry name as the PowerShell versions, so
   turning it on here replaces the old one.
-  
-## Build it yourself
-
-Most people can just download the .exe files from **Releases**. To build from source instead:
-
-1. Install Rust from https://rustup.rs (on Windows it will also offer to install Microsoft's C++ build tools; say yes).
-2. Download this repository (green **Code** button > **Download ZIP**) and unzip it.
-3. Double-click `Build.cmd`. When it finishes, the three .exe files are in the same folder.
-
-The first build downloads a few libraries and takes a minute or two.
 
 ## Logs
 
