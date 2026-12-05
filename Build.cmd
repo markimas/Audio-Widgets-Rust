@@ -8,7 +8,8 @@ echo Building... (the first build downloads a few libraries and takes a minute o
 cargo build --release
 if errorlevel 1 (
     echo.
-    echo The build failed. Copy the red error text above and send it to Claude.
+    echo The build failed. Copy the error text above and open an issue at
+    echo https://github.com/markimas/Audio-Widgets-Rust/issues
     pause
     exit /b 1
 )
