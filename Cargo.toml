@@ -1,0 +1,61 @@
+[package]
+name = "audio_widgets"
+version = "0.1.0"
+edition = "2021"
+description = "Volume Widget and A/B Output Switcher for Windows 11, ported from PowerShell to Rust"
+publish = false
+
+# Shared code for both buttons lives in src/lib.rs (and the files it lists).
+[lib]
+name = "widget_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "volume-widget"
+path = "src/bin/volume-widget.rs"
+
+[[bin]]
+name = "ab-switcher"
+path = "src/bin/ab-switcher.rs"
+
+[[bin]]
+name = "desktop-icons"
+path = "src/bin/desktop-icons.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+windows-core = "0.61"
+
+[dependencies.windows]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_LibraryLoader",
+    "Win32_Security",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

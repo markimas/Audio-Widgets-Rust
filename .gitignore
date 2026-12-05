@@ -1,0 +1,6 @@
+/target
+/.cargo
+*.exe
+*.pdb
+*.log
+settings*.json
