@@ -108,3 +108,7 @@ If something goes wrong, look in `widget.log` / `switcher.log` / `icons.log` in 
 | `src/bin/volume-widget.rs` | The Volume Widget |
 | `src/bin/ab-switcher.rs` | The A/B Output Switcher |
 | `src/bin/desktop-icons.rs` | The Desktop Icons Toggle |
+
+## License
+
+MIT. See [LICENSE](LICENSE).

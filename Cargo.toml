@@ -3,6 +3,7 @@ name = "audio_widgets"
 version = "0.1.0"
 edition = "2021"
 description = "Volume Widget and A/B Output Switcher for Windows 11, ported from PowerShell to Rust"
+license = "MIT"
 publish = false
 
 # Shared code for both buttons lives in src/lib.rs (and the files it lists).
