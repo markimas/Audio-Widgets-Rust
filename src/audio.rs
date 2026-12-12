@@ -1,6 +1,6 @@
 #![allow(non_snake_case)] // IPolicyConfig keeps Windows' own method names
 
-//! Windows Core Audio: list the output devices and set the default one.
+//! Windows Core Audio: list the output (or input) devices and set the default one.
 //! Setting the default uses the same (undocumented but long-stable)
 //! IPolicyConfig interface the Windows sound panel itself uses, exactly like
 //! the C# code inside the PowerShell version.
@@ -8,7 +8,7 @@
 use windows::core::{interface, IUnknown, IUnknown_Vtbl, Result, GUID, HRESULT, PCWSTR};
 use windows::Win32::Devices::FunctionDiscovery::PKEY_Device_FriendlyName;
 use windows::Win32::Media::Audio::{
-    eCommunications, eConsole, eMultimedia, eRender, ERole, IMMDevice, IMMDeviceEnumerator,
+    eCapture, eCommunications, eConsole, eMultimedia, eRender, EDataFlow, ERole, IMMDevice, IMMDeviceEnumerator,
     MMDeviceEnumerator, DEVICE_STATE_ACTIVE,
 };
 use windows::Win32::System::Com::StructuredStorage::PropVariantToStringAlloc;
@@ -40,8 +40,27 @@ unsafe trait IPolicyConfig: IUnknown {
 
 const CLSID_POLICY_CONFIG: GUID = GUID::from_u128(0x870AF99C_171D_4F9E_AF0D_E63DF40C2BC9);
 
+/// Which kind of device to work with.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Flow {
+    /// Speakers, headphones, ... (where sound plays)
+    Output,
+    /// Microphones, line-in, ... (where sound is recorded)
+    Input,
+}
+
+impl Flow {
+    fn data_flow(self) -> EDataFlow {
+        match self {
+            Flow::Output => eRender,
+            Flow::Input => eCapture,
+        }
+    }
+}
+
 pub struct Audio {
     en: IMMDeviceEnumerator,
+    flow: EDataFlow,
 }
 
 fn device_id(d: &IMMDevice) -> Option<String> {
@@ -69,16 +88,19 @@ fn device_name(d: &IMMDevice) -> String {
 
 impl Audio {
     /// COM must already be started on this thread (CoInitializeEx).
-    pub fn new() -> Result<Audio> {
+    pub fn new(flow: Flow) -> Result<Audio> {
         let en = unsafe { CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL)? };
-        Ok(Audio { en })
+        Ok(Audio {
+            en,
+            flow: flow.data_flow(),
+        })
     }
 
-    /// Every output device that is plugged in and enabled.
+    /// Every device of this kind that is plugged in and enabled.
     pub fn list(&self) -> Result<Vec<Device>> {
         let mut out = Vec::new();
         unsafe {
-            let col = self.en.EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE)?;
+            let col = self.en.EnumAudioEndpoints(self.flow, DEVICE_STATE_ACTIVE)?;
             for i in 0..col.GetCount()? {
                 let Ok(d) = col.Item(i) else { continue };
                 if let Some(id) = device_id(&d) {
@@ -92,10 +114,10 @@ impl Audio {
         Ok(out)
     }
 
-    /// Id of the current default output device, or None if there is none.
+    /// Id of the current default device of this kind, or None if there is none.
     pub fn default_id(&self) -> Option<String> {
         unsafe {
-            let d = self.en.GetDefaultAudioEndpoint(eRender, eConsole).ok()?;
+            let d = self.en.GetDefaultAudioEndpoint(self.flow, eConsole).ok()?;
             device_id(&d)
         }
     }

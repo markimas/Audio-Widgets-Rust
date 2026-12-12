@@ -20,6 +20,10 @@ name = "ab-switcher"
 path = "src/bin/ab-switcher.rs"
 
 [[bin]]
+name = "mic-switcher"
+path = "src/bin/mic-switcher.rs"
+
+[[bin]]
 name = "desktop-icons"
 path = "src/bin/desktop-icons.rs"
 

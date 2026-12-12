@@ -1,6 +1,6 @@
 # Audio Widgets (Rust)
 
-The **Volume Widget**, the **A/B Output Switcher** and the **Desktop Icons Toggle**, in Rust.
+The **Volume Widget**, the **A/B Output Switcher**, the **A/B Microphone Switcher** and the **Desktop Icons Toggle**, in Rust.
 Each one is a single small `.exe`: no PowerShell, no console window, and it starts instantly.
 
 Made for a hidden taskbar on an OLED screen: all the buttons stay invisible until you rest
@@ -52,6 +52,22 @@ does the same thing for that button.
 | Ctrl+Alt+S (anywhere) | Swap A / B |
 | Drag | Move it (unless locked) |
 | Right-click | Put each output device in A, B or Not used; switch, lock, start with Windows, exit |
+
+## A/B Microphone Switcher (`mic-switcher.exe`)
+
+The same button, but for your microphones (sound input). It runs separately from the
+output switcher, so you can use both at once. It starts just above the output switcher.
+
+| Do this | It does |
+|---|---|
+| Click | Swap between microphone group A and group B |
+| Mouse wheel | Next microphone inside the current group |
+| Ctrl+Alt+M (anywhere) | Swap A / B |
+| Drag | Move it (unless locked) |
+| Right-click | Put each input device in A, B or Not used; switch, lock, start with Windows, exit |
+
+Its settings are in `%APPDATA%\ABInputSwitcher\settings-rust.json` and take the same
+values as the output switcher's.
 
 ## Desktop Icons Toggle (`desktop-icons.exe`)
 
@@ -113,11 +129,12 @@ If something goes wrong, look in `widget.log` / `switcher.log` / `icons.log` in 
 |---|---|
 | `src/widget.rs` | The floating button both programs share: hide/fade, click-through, drag, menu, tooltip |
 | `src/canvas.rs` | Drawing (Direct2D onto a see-through window) |
-| `src/audio.rs` | Lists output devices and sets the default one |
+| `src/audio.rs` | Lists output or input devices and sets the default one |
 | `src/sys.rs` | Startup entry, single instance, key presses, Windows version |
 | `src/log.rs` | The log file |
 | `src/bin/volume-widget.rs` | The Volume Widget |
 | `src/bin/ab-switcher.rs` | The A/B Output Switcher |
+| `src/bin/mic-switcher.rs` | The A/B Microphone Switcher |
 | `src/bin/desktop-icons.rs` | The Desktop Icons Toggle |
 
 ## License

@@ -33,7 +33,7 @@ use windows::Win32::Foundation::RECT;
 use windows::Win32::System::Com::{CoInitializeEx, COINIT_APARTMENTTHREADED};
 use windows::Win32::UI::HiDpi::GetDpiForSystem;
 
-use widget_core::audio::{Audio, Device};
+use widget_core::audio::{Audio, Device, Flow};
 use widget_core::canvas::{parse_color, rect, Canvas};
 use widget_core::log;
 use widget_core::sys::{self, SingleInstance};
@@ -689,7 +689,7 @@ fn main() {
         v.build, v.ubr, v.display
     ));
 
-    let audio = match Audio::new() {
+    let audio = match Audio::new(Flow::Output) {
         Ok(a) => a,
         Err(e) => {
             log::error(&format!("Fatal: could not open Windows audio: {e}"));

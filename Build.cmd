@@ -1,5 +1,5 @@
 @echo off
-rem Builds all three programs and puts the .exe files in this folder.
+rem Builds all four programs and puts the .exe files in this folder.
 cd /d "%~dp0"
 rem Keep your Windows user folder (and so your user name) out of the .exe files:
 rem Rust stores source paths for error messages, so map them to "~" instead.
@@ -15,7 +15,8 @@ if errorlevel 1 (
 )
 copy /y "target\release\volume-widget.exe" . >nul
 copy /y "target\release\ab-switcher.exe" . >nul
+copy /y "target\release\mic-switcher.exe" . >nul
 copy /y "target\release\desktop-icons.exe" . >nul
 echo.
-echo Done. volume-widget.exe, ab-switcher.exe and desktop-icons.exe are in this folder.
+echo Done. volume-widget.exe, ab-switcher.exe, mic-switcher.exe and desktop-icons.exe are in this folder.
 pause
